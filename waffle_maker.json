@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "item": "realkitchen:appliance_parts"
+ },
+ "result": "realkitchen:waffle_maker",
+ "count": 1
+}

@@ -13,6 +13,9 @@ jobs:
       - name: Unzip project
         run: unzip -o *.zip -d project
 
+      - name: Fix DeviceBlock
+        run: sed -i 's/(id, inv, p) -> ChestMenu.threeRows(id,/(wid, inv, p) -> ChestMenu.threeRows(wid,/' project/src/main/java/com/realkitchen/DeviceBlock.java
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -24,7 +27,7 @@ jobs:
 
       - name: Build
         working-directory: project
-        run: gradle build --no-daemon --stacktrace
+        run: gradle build --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
